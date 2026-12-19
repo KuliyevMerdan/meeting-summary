@@ -52,6 +52,7 @@ export function toSummarizeError(error: unknown): SummarizeError {
   if (error instanceof Anthropic.APIConnectionError) {
     return new SummarizeError("AI_UNAVAILABLE", { cause: error });
   }
+  // 401 — неверный ключ; 403 — доступ запрещён (например, AI Gateway требует привязать карту).
   if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError) {
     return new SummarizeError("AI_NOT_CONFIGURED", { cause: error });
   }
